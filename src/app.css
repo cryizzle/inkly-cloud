@@ -236,7 +236,9 @@ th {
 }
 
 .table-wrap {
+	min-width: 0;
 	overflow-x: auto;
+	overflow-wrap: normal;
 }
 
 .pagination {
@@ -350,6 +352,7 @@ th {
 
 .stack {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
 }
 
@@ -357,7 +360,19 @@ th {
 	.grid.two,
 	.grid.three,
 	.grid.four {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.card {
+		overflow-wrap: anywhere;
+	}
+
+	.section-title {
+		flex-wrap: wrap;
+	}
+
+	.field-grid input {
+		min-width: 0;
 	}
 
 	.pagination {
