@@ -38,9 +38,9 @@
 			{/if}
 			{#each pages as page, index (page)}
 				{#if index > 0 && page - pages[index - 1] > 1}
-					<span aria-hidden="true">…</span>
+					<span class="page-gap" aria-hidden="true">…</span>
 				{/if}
-				<a class={`button ${page === currentPage ? 'primary' : 'subtle'}`} href={hrefFor(page)} aria-current={page === currentPage ? "page" : undefined}>{page}</a>
+				<a class={`button page-number ${page === currentPage ? 'primary' : 'subtle'}`} href={hrefFor(page)} aria-current={page === currentPage ? "page" : undefined}>{page}</a>
 			{/each}
 			{#if currentPage < totalPages}
 				<a class="button subtle" href={hrefFor(currentPage + 1)}>Next</a>

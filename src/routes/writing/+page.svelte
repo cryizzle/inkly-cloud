@@ -165,7 +165,7 @@
 			<h2 class="display" style="margin: 0;">Writing log</h2>
 			<div class="muted">{sortedEntries.length} entries</div>
 		</div>
-		<div class="table-wrap">
+		<div class="table-wrap responsive-log">
 			<table>
 				<thead>
 					<tr>
@@ -182,13 +182,13 @@
 				<tbody>
 					{#each paginatedEntries as entry}
 						<tr>
-							<td>{entry.date}</td>
-							<td>{entry.startingWordCount?.toLocaleString() ?? '-'}</td>
-							<td>{entry.endingWordCount.toLocaleString()}</td>
-							<td>{entry.diff.toLocaleString()}</td>
-							<td>{entry.diffAbs.toLocaleString()}</td>
-							<td>{entry.cumulativeAbs.toLocaleString()}</td>
-							<td>{entry.editingStreak}</td>
+							<td data-label="Date">{entry.date}</td>
+							<td data-label="Starting">{entry.startingWordCount?.toLocaleString() ?? '-'}</td>
+							<td data-label="Ending">{entry.endingWordCount.toLocaleString()}</td>
+							<td data-label="Diff">{entry.diff.toLocaleString()}</td>
+							<td data-label="Abs">{entry.diffAbs.toLocaleString()}</td>
+							<td data-label="Cumulative">{entry.cumulativeAbs.toLocaleString()}</td>
+							<td data-label="Streak">{entry.editingStreak}</td>
 							<td>
 								<button class="button subtle" type="button" onclick={() => (editingId = editingId === entry.id ? null : entry.id)}>
 									&#9998;

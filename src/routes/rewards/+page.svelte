@@ -106,7 +106,6 @@
 	<section class="card" style="padding: 1.25rem;">
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Active milestones</h2>
-			<div class="muted">{activeMilestones.length} visible</div>
 		</div>
 		<div class="table-wrap">
 			<table>
