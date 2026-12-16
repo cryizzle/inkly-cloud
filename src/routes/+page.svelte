@@ -149,7 +149,7 @@
 						<tr>
 							<td>{completion.milestoneTitle}</td>
 							<td>{completion.rewardEur === null ? '-' : `EUR ${completion.rewardEur}`}</td>
-							<td>{completion.completedAt}</td>
+							<td><time datetime={completion.completedAt} style="white-space: nowrap;">{completion.completedAt}</time></td>
 						</tr>
 				{/each}
 					</tbody>

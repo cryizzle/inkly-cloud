@@ -65,7 +65,7 @@
 		display: none;
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 720px) {
 		.app-paper {
 			padding-inline: 0.8rem;
 		}
@@ -91,6 +91,14 @@
 
 		.nav-link span {
 			display: none;
+		}
+	}
+
+	@media (max-width: 389px) {
+		header .eyebrow {
+			max-width: 4.2rem;
+			font-size: 0.55rem;
+			letter-spacing: 0.04em;
 		}
 	}
 </style>
