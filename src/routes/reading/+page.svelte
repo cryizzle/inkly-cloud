@@ -122,7 +122,7 @@
 			<h2 class="display" style="margin: 0;">Current reading list</h2>
 			<div class="muted">{activeEntries.length} books</div>
 		</div>
-		<div class="table-wrap">
+		<div class="table-wrap responsive-log">
 			<table>
 				<thead>
 					<tr>
@@ -141,13 +141,14 @@
 								<button
 									class="button subtle"
 									type="button"
+									aria-label={expandedId === entry.id ? 'Collapse book details' : 'Expand book details'} aria-expanded={expandedId === entry.id}
 									onclick={() => (expandedId = expandedId === entry.id ? null : entry.id)}
 								>
-									{expandedId === entry.id ? '▾' : '▸'}
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={expandedId === entry.id ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} /></svg>
 								</button>
 							</td>
-							<td><span class={`status-pill ${statusClass(entry.status)}`}>{entry.status}</span></td>
-							<td>
+							<td data-label="Status"><span class={`status-pill ${statusClass(entry.status)}`}>{entry.status}</span></td>
+							<td data-label="Title">
 								<div class="display" style="font-size: 1.1rem; display: flex; align-items: center; gap: 0.4rem;">
 									<span>{entry.title}</span>
 									{#if entry.verifiedComp}
@@ -156,8 +157,8 @@
 								</div>
 								<div class="muted">{entry.genreText}</div>
 							</td>
-							<td>{entry.author}</td>
-							<td>
+							<td data-label="Author">{entry.author}</td>
+							<td data-label="Date">
 								{entry.finishedAt ?? '-'}
 							</td>
 							<td>
@@ -261,9 +262,10 @@
 									<button
 										class="button subtle"
 										type="button"
+										aria-label={expandedId === entry.id ? 'Collapse book details' : 'Expand book details'} aria-expanded={expandedId === entry.id}
 										onclick={() => (expandedId = expandedId === entry.id ? null : entry.id)}
 									>
-										{expandedId === entry.id ? '▾' : '▸'}
+										<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={expandedId === entry.id ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} /></svg>
 									</button>
 								</td>
 								<td><span class={`status-pill ${statusClass(entry.status)}`}>{entry.status}</span></td>

@@ -236,7 +236,9 @@ th {
 }
 
 .table-wrap {
+	min-width: 0;
 	overflow-x: auto;
+	overflow-wrap: normal;
 }
 
 .pagination {
@@ -350,6 +352,7 @@ th {
 
 .stack {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
 }
 
@@ -357,7 +360,19 @@ th {
 	.grid.two,
 	.grid.three,
 	.grid.four {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.card {
+		overflow-wrap: anywhere;
+	}
+
+	.section-title {
+		flex-wrap: wrap;
+	}
+
+	.field-grid input {
+		min-width: 0;
 	}
 
 	.pagination {
@@ -378,4 +393,27 @@ th {
 	.app-shell {
 		padding: 1rem 0.9rem 3rem;
 	}
+}
+
+@media (max-width: 700px) {
+	.responsive-log { overflow: visible; }
+	.responsive-log table, .responsive-log tbody { display: block; }
+	.responsive-log thead { display: block; }
+	.responsive-log thead th:not(:has(a)) { display: none; }
+	.responsive-log tbody > tr {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		padding: .5rem;
+		margin-bottom: .75rem;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	.responsive-log td { display: block; padding: .35rem; border: 0; overflow-wrap: anywhere; }
+	.responsive-log td[data-label]::before {
+		content: attr(data-label);
+		display: block;
+		font-size: .75rem;
+		color: var(--ink-soft);
+	}
+	.pagination .page-number, .pagination .page-gap { display: none; }
 }
