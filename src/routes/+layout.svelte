@@ -53,8 +53,10 @@
 	}
 
 	nav a[aria-current='page'] {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #fff8e8;
+		text-decoration: none;
 	}
 
 	@media (max-width: 600px) {
