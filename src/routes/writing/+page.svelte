@@ -170,34 +170,32 @@
 				<thead>
 					<tr>
 						<th><a href={`/writing?sort=${nextSort}&page=${currentPage}`}>Date {data.sort === 'desc' ? '↓' : '↑'}</a></th>
-						<th>Starting</th>
-						<th>Ending</th>
-						<th>Diff</th>
-						<th>Abs</th>
-						<th>Cumulative</th>
+						<th>Ending count</th>
+						<th>Net change</th>
 						<th>Streak</th>
-						<th style="width: 4rem;">Edit</th>
+						<th>Details</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each paginatedEntries as entry}
 						<tr>
 							<td>{entry.date}</td>
-							<td>{entry.startingWordCount?.toLocaleString() ?? '-'}</td>
 							<td>{entry.endingWordCount.toLocaleString()}</td>
 							<td>{entry.diff.toLocaleString()}</td>
-							<td>{entry.diffAbs.toLocaleString()}</td>
-							<td>{entry.cumulativeAbs.toLocaleString()}</td>
 							<td>{entry.editingStreak}</td>
 							<td>
-								<button class="button subtle" type="button" onclick={() => (editingId = editingId === entry.id ? null : entry.id)}>
-									&#9998;
-								</button>
+								<details>
+									<summary aria-label={`Details for ${entry.date}`}>Details</summary>
+									<div class="muted">Starting: {entry.startingWordCount?.toLocaleString() ?? '—'}</div>
+									<div class="muted">Absolute change: {entry.diffAbs.toLocaleString()}</div>
+									<div class="muted">Cumulative: {entry.cumulativeAbs.toLocaleString()}</div>
+									<button class="button subtle" type="button" onclick={() => (editingId = editingId === entry.id ? null : entry.id)}>Edit</button>
+								</details>
 							</td>
 						</tr>
 						{#if editingId === entry.id}
 							<tr>
-								<td colspan="8" style="background: rgba(138, 90, 46, 0.05);">
+								<td colspan="5" style="background: rgba(138, 90, 46, 0.05);">
 									<form id={`writing-update-${entry.id}`} method="POST" action="?/update" class="stack" data-offline-mutation="writing.update">
 										<input type="hidden" name="id" value={entry.id} />
 										<div class="field-grid" style="align-items: end;">
