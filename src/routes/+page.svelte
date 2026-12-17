@@ -55,6 +55,11 @@
 <section class="stack">
 	<div class="grid four">
 		<MetricCard
+			label="Completed Books"
+			value={String(data.summary.reading.completedBooks)}
+			detail={`${data.summary.reading.entries.filter((entry) => entry.verifiedComp).length} verified comps`}
+		/>
+		<MetricCard
 			label="Current Word Count"
 			value={data.summary.writing.currentEndingWordCount.toLocaleString()}
 			detail={`${data.summary.writing.totalEditingDays} logged writing days`}
@@ -63,11 +68,6 @@
 			label="Editing Streak"
 			value={`${data.summary.writing.currentStreak} ${data.summary.writing.currentStreak === 1 ? 'day' : 'days'}`}
 			detail={`${data.summary.writing.cumulativeAbsWords.toLocaleString()} cumulative words changed`}
-		/>
-		<MetricCard
-			label="Completed Books"
-			value={String(data.summary.reading.completedBooks)}
-			detail={`${data.summary.reading.entries.filter((entry) => entry.verifiedComp).length} verified comps`}
 		/>
 		<MetricCard
 			label="Rewards Earned"
