@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { page } from '$app/state';
 	import OfflineSyncStatus from '$lib/components/OfflineSyncStatus.svelte';
 
 	let { children } = $props();
@@ -30,11 +31,9 @@
 				<div class="eyebrow">A Writer's Desk</div>
 				<a class="display" href="/" style="font-size: clamp(2rem, 4vw, 3.4rem);">ink.ly</a>
 			</div>
-			<nav
-				style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: flex-end;"
-			>
+			<nav aria-label="Main">
 				{#each links as link}
-					<a class="button subtle" href={link.href}>{link.label}</a>
+					<a class="button subtle" href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>
 				{/each}
 			</nav>
 		</header>
@@ -43,3 +42,31 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	nav a[aria-current='page'] {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (max-width: 600px) {
+		nav {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			width: 100%;
+		}
+
+		nav a {
+			min-height: 44px;
+			justify-content: center;
+		}
+	}
+</style>
