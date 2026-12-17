@@ -84,24 +84,20 @@
 	});
 </script>
 
-<section class="stack">
+<section class="stack writing-page">
 	<div class="section-title">
 		<h1 class="display" style="margin: 0;">Manuscript Progress</h1>
 	</div>
 
 	<section class="card" style="padding: 1.25rem;">
-		<h2 class="display" style="margin-top: 0;">Log progress</h2>
+		<h2 id="log-progress" class="display" style="margin-top: 0;">Log progress</h2>
 		<form method="POST" action="?/create" class="stack" data-offline-mutation="writing.create">
-			<div class="field-grid" style="align-items: end;">
-				<label class="span-3"><span class="eyebrow">Date</span><input name="date" type="date" value={data.today} required /></label>
-				<label class="span-4"
+			<div class="log-progress-fields">
+				<label><span class="eyebrow">Date</span><input name="date" type="date" value={data.today} required /></label>
+				<label
 					><span class="eyebrow">Ending word count</span><input name="endingWordCount" type="number" min="0" value={data.stats.currentEndingWordCount} required /></label
 				>
-				<div class="span-5">
-					<div class="button-row" style="justify-content: flex-end;">
-						<button class="button primary" type="submit">Save entry</button>
-					</div>
-				</div>
+				<button class="button primary" type="submit">Save entry</button>
 			</div>
 		</form>
 	</section>
@@ -227,3 +223,27 @@
 		<Pagination currentPage={currentPage} totalPages={totalPages} preserve={{ sort: data.sort }} />
 	</section>
 </section>
+
+<style>
+	.writing-page {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.log-progress-fields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+		align-items: end;
+		gap: 0.75rem;
+	}
+
+	.log-progress-fields input {
+		width: 100%;
+		min-width: 0;
+	}
+
+	@media (max-width: 640px) {
+		.log-progress-fields {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
