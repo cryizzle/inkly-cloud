@@ -112,24 +112,20 @@
 			<table>
 				<thead>
 					<tr>
-						<th>Status</th>
 						<th>Milestone</th>
 						<th>Progress</th>
 						<th>Reward</th>
-						<th style="width: 4rem;">Complete</th>
-						<th style="width: 4rem;">Edit</th>
+						<th>Actions</th>
 					</tr>
 				</thead>
 				<tbody>
 					{#each paginatedActiveMilestones as milestone}
 						<tr>
 							<td>
+								<div class="display" style="font-size: 1.2rem;">{milestone.title}</div>
 								<span class={`status-pill ${milestone.status === 'earned' ? 'complete' : milestone.kind === 'manual' ? 'manual' : 'pending'}`}>
 									{milestone.isRepeatable ? 'repeatable' : milestone.status}
 								</span>
-							</td>
-							<td>
-								<div class="display" style="font-size: 1.2rem;">{milestone.title}</div>
 								<div class="muted">{milestone.category}</div>
 							</td>
 							<td>
@@ -143,24 +139,23 @@
 							</td>
 							<td>EUR {milestone.rewardEur}</td>
 							<td>
-								{#if milestone.kind === 'manual' && !milestone.isRepeatable}
+								<details>
+									<summary aria-label={`Actions for ${milestone.title}`}>Actions</summary>
+									{#if milestone.kind === 'manual' && !milestone.isRepeatable}
 									<form method="POST" action="?/toggleManual" data-offline-mutation="reward.toggleManual">
 										<input type="hidden" name="id" value={milestone.id} />
 										<input type="hidden" name="completedAt" value={milestone.completedAt ?? ''} />
 										<input type="hidden" name="shouldComplete" value="true" />
-										<button class="button subtle" type="submit" aria-label="Mark complete">&#10003;</button>
+										<button class="button subtle" type="submit" >Mark complete</button>
 									</form>
 								{/if}
-							</td>
-							<td>
-								<button class="button subtle" type="button" onclick={() => (editingId = editingId === milestone.id ? null : milestone.id)}>
-									&#9998;
-								</button>
+									<button class="button subtle" type="button" onclick={() => (editingId = editingId === milestone.id ? null : milestone.id)}>Edit</button>
+								</details>
 							</td>
 						</tr>
 						{#if editingId === milestone.id}
 							<tr>
-								<td colspan="6" style="background: rgba(138, 90, 46, 0.05);">
+								<td colspan="4" style="background: rgba(138, 90, 46, 0.05);">
 									<form id={`reward-update-${milestone.id}`} method="POST" action="?/update" class="stack" data-offline-mutation="reward.update">
 											<input type="hidden" name="id" value={milestone.id} />
 											<input type="hidden" name="kind" value={milestone.kind} />
