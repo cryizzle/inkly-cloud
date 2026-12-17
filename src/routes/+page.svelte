@@ -100,7 +100,7 @@
 
 	<section class="card" style="padding: 1.2rem;">
 		<div class="section-title">
-			<h2 class="display" style="margin: 0;">Writing graphs</h2>
+			<h2 id="writing-graphs" class="display" style="margin: 0;">Writing trends</h2>
 			<div class="button-row">
 				<button class={`button ${period === 'month' ? 'primary' : 'subtle'}`} type="button" onclick={() => (period = 'month')}>
 					Last month
@@ -114,14 +114,12 @@
 			<LineChart
 				values={writingCounts}
 				label="Ending word count"
-				yAxisLabel="Words"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 			/>
 			<LineChart
 				values={writingDiffs}
 				label="Daily change"
-				yAxisLabel="Words changed"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 				color="#58724d"
