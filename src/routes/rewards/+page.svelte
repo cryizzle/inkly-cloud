@@ -106,7 +106,6 @@
 	<section class="card" style="padding: 1.25rem;">
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Active milestones</h2>
-			<div class="muted">{activeMilestones.length} visible</div>
 		</div>
 		<div class="table-wrap">
 			<table>
@@ -289,7 +288,7 @@
 			<div class="table-wrap">
 				<table>
 					<thead>
-						<tr><th>Milestone</th><th>Reward</th><th>Date</th><th>Source</th><th>Window</th></tr>
+						<tr><th>Milestone</th><th>Reward</th><th>Date</th><th>Window</th></tr>
 					</thead>
 					<tbody>
 						{#each paginatedCompletions as completion}
@@ -297,7 +296,6 @@
 								<td>{completion.milestoneTitle}</td>
 								<td>{completion.rewardEur === null ? '-' : `EUR ${completion.rewardEur}`}</td>
 								<td>{completion.completedAt}</td>
-								<td>{completion.sourceType}</td>
 								<td>{completion.periodStart ?? '-'} to {completion.periodEnd ?? '-'}</td>
 							</tr>
 						{/each}
