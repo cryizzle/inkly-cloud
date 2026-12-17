@@ -144,14 +144,12 @@
 			<LineChart
 				values={wordCounts}
 				label="Ending word count"
-				yAxisLabel="Words"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 			/>
 		<LineChart
 			values={diffs}
-			label="Daily change"
-			yAxisLabel="Words changed"
+			label="Daily word change"
 			xStartLabel={xStartLabel}
 			xEndLabel={xEndLabel}
 				color="#58724d"

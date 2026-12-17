@@ -345,8 +345,6 @@
 				paramName="readPage"
 				preserve={{ sort: data.sort, activePage: String(currentActivePage) }}
 			/>
-		{:else}
-			<div class="empty-state">Finished books are tucked away here, newest first when you open them.</div>
 		{/if}
 	</section>
 

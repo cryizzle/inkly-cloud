@@ -106,7 +106,6 @@
 	<section class="card" style="padding: 1.25rem;">
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Active milestones</h2>
-			<div class="muted">{activeMilestones.length} visible</div>
 		</div>
 		<div class="table-wrap">
 			<table>
@@ -133,7 +132,7 @@
 								<div class="muted">{milestone.category}</div>
 							</td>
 							<td>
-								<div>{milestone.progressLabel}</div>
+								{#if milestone.kind !== 'manual'}<div>{milestone.progressLabel}</div>{/if}
 								{#if milestone.latestCompletion}
 									<div class="muted">Latest: {milestone.latestCompletion}</div>
 								{/if}
@@ -222,7 +221,7 @@
 									<div class="muted">{milestone.category}</div>
 								</td>
 								<td>
-									<div>{milestone.progressLabel}</div>
+									{#if milestone.kind !== 'manual'}<div>{milestone.progressLabel}</div>{/if}
 									{#if milestone.latestCompletion}
 										<div class="muted">Latest: {milestone.latestCompletion}</div>
 									{/if}
@@ -278,8 +277,6 @@
 				</table>
 			</div>
 			<Pagination currentPage={currentEarnedPage} totalPages={earnedTotalPages} paramName="earnedPage" preserve={{ activePage: String(currentActivePage) }} />
-		{:else}
-			<div class="empty-state">Completed milestones are tucked away here until you want to review them.</div>
 		{/if}
 	</section>
 
