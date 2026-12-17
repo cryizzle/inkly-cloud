@@ -102,7 +102,7 @@
 		</form>
 	</section>
 
-	<div class="grid three">
+	<div class="grid three writing-summary" role="group" aria-label="Writing summary">
 		<MetricCard label="Current count" value={data.stats.currentEndingWordCount.toLocaleString()} />
 		<MetricCard
 			label="Current streak"
@@ -244,6 +244,31 @@
 	@media (max-width: 640px) {
 		.log-progress-fields {
 			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.writing-summary {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.75rem 1rem;
+			padding: 0.85rem;
+			border: 1px solid rgba(97, 70, 35, 0.15);
+			border-radius: 1rem;
+			background: rgba(255, 255, 255, 0.28);
+		}
+
+		.writing-summary > :global(.card) {
+			flex: 1 1 7rem;
+			min-width: 0;
+			padding: 0 !important;
+			border: 0;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+		}
+
+		.writing-summary :global(.metric-value) {
+			font-size: 1.35rem;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>
