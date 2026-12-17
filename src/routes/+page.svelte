@@ -50,6 +50,7 @@
 			}
 		});
 	});
+	const bothCyclesEmpty = $derived(!(data.summary.writing.cycle.startDate && data.summary.writing.cycle.endDate) && !(data.summary.reading.currentReadingCycle.startDate && data.summary.reading.currentReadingCycle.endDate));
 </script>
 
 <section class="stack">
@@ -80,12 +81,14 @@
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Monthly achievements</h2>
 		</div>
+		{#if bothCyclesEmpty}<p class="muted">No cycle started yet</p>{/if}
 		<div class="grid two">
 			<ProgressCard
 				title="Writing"
 				current={data.summary.writing.cycle.currentCount}
 				target={data.summary.writing.cycle.target}
 				startDate={data.summary.writing.cycle.startDate}
+				suppressEmptyMessage={bothCyclesEmpty}
 				endDate={data.summary.writing.cycle.endDate}
 			/>
 			<ProgressCard
@@ -93,6 +96,7 @@
 				current={data.summary.reading.currentReadingCycle.currentCount}
 				target={data.summary.reading.currentReadingCycle.target}
 				startDate={data.summary.reading.currentReadingCycle.startDate}
+				suppressEmptyMessage={bothCyclesEmpty}
 				endDate={data.summary.reading.currentReadingCycle.endDate}
 			/>
 		</div>
@@ -114,14 +118,12 @@
 			<LineChart
 				values={writingCounts}
 				label="Ending word count"
-				yAxisLabel="Words"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 			/>
 			<LineChart
 				values={writingDiffs}
-				label="Daily change"
-				yAxisLabel="Words changed"
+				label="Daily word change"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 				color="#58724d"

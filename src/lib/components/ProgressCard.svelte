@@ -4,15 +4,16 @@
 		current,
 		target,
 		startDate,
-		endDate
+		endDate,
+		suppressEmptyMessage = false
 	}: {
 		title: string;
 		current: number;
 		target: number;
 		startDate: string | null;
 		endDate: string | null;
+		suppressEmptyMessage?: boolean;
 	} = $props();
-
 	const progress = $derived(target ? Math.min(100, Math.round((current / target) * 100)) : 0);
 </script>
 
@@ -22,7 +23,7 @@
 			<div class="eyebrow">
 				{#if startDate && endDate}
 					{startDate} to {endDate}
-				{:else}
+				{:else if !suppressEmptyMessage}
 					No cycle started yet
 				{/if}
 			</div>

@@ -2,7 +2,6 @@
 	let {
 		values,
 		label,
-		yAxisLabel,
 		xStartLabel = '',
 		xEndLabel = '',
 		color = '#8a5a2e',
@@ -10,7 +9,6 @@
 	}: {
 		values: number[];
 		label: string;
-		yAxisLabel: string;
 		xStartLabel?: string;
 		xEndLabel?: string;
 		color?: string;
@@ -41,7 +39,6 @@
 <div class="card" style="padding: 1rem;">
 	<div class="section-title" style="margin-bottom: 0.7rem;">
 		<div class="eyebrow">{label}</div>
-		<div class="muted" style="font-family: var(--font-ui); font-size: 0.85rem;">{yAxisLabel}</div>
 	</div>
 	{#if values.length}
 		<svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={label}>
