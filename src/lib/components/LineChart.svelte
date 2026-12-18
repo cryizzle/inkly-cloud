@@ -3,6 +3,7 @@
 		values,
 		label,
 		yAxisLabel,
+		compact = false,
 		xStartLabel = '',
 		xEndLabel = '',
 		color = '#8a5a2e',
@@ -11,6 +12,7 @@
 		values: number[];
 		label: string;
 		yAxisLabel: string;
+		compact?: boolean;
 		xStartLabel?: string;
 		xEndLabel?: string;
 		color?: string;
@@ -41,7 +43,9 @@
 <div class="card" style="padding: 1rem;">
 	<div class="section-title" style="margin-bottom: 0.7rem;">
 		<div class="eyebrow">{label}</div>
-		<div class="muted" style="font-family: var(--font-ui); font-size: 0.85rem;">{yAxisLabel}</div>
+		{#if !compact}
+			<div class="muted" style="font-family: var(--font-ui); font-size: 0.85rem;">{yAxisLabel}</div>
+		{/if}
 	</div>
 	{#if values.length}
 		<svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={label}>
@@ -76,8 +80,10 @@
 		>
 			<span>{xStartLabel}</span>
 			<div style="display: flex; justify-content: center; gap: 0.8rem;">
-				<span>Min {min.toLocaleString()}</span>
-				<span>Max {max.toLocaleString()}</span>
+				{#if !compact}
+					<span>Min {min.toLocaleString()}</span>
+					<span>Max {max.toLocaleString()}</span>
+				{/if}
 			</div>
 			<span>{xEndLabel}</span>
 		</div>

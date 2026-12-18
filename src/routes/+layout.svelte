@@ -5,10 +5,10 @@
 	let { children } = $props();
 
 	const links = [
-		{ href: '/', label: 'Desk' },
-		{ href: '/rewards', label: 'Rewards' },
-		{ href: '/writing', label: 'Writing' },
-		{ href: '/reading', label: 'Reading' }
+		{ href: '/', label: 'Desk', icon: 'M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z M9 21v-8h6v8' },
+		{ href: '/rewards', label: 'Rewards', icon: 'M8 3h8v6a4 4 0 0 1-8 0z M8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v7m-4 0h8' },
+		{ href: '/writing', label: 'Writing', icon: 'M4 16l-1 5 5-1L21 7l-4-4z M14 6l4 4' },
+		{ href: '/reading', label: 'Reading', icon: 'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14' }
 	];
 </script>
 
@@ -34,7 +34,12 @@
 				style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: flex-end;"
 			>
 				{#each links as link}
-					<a class="button subtle" href={link.href}>{link.label}</a>
+					<a class="button subtle nav-icon" href={link.href} aria-label={link.label}>
+						<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d={link.icon} />
+						</svg>
+						<span class="nav-tooltip" aria-hidden="true">{link.label}</span>
+					</a>
 				{/each}
 			</nav>
 		</header>
@@ -43,3 +48,31 @@
 		</div>
 	</div>
 </div>
+
+<style>
+	.nav-icon {
+		position: relative;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+	}
+	.nav-tooltip {
+		position: absolute;
+		top: calc(100% + 0.35rem);
+		left: 50%;
+		z-index: 1;
+		transform: translateX(-50%);
+		padding: 0.25rem 0.5rem;
+		border-radius: 0.35rem;
+		background: var(--ink);
+		color: var(--panel-strong);
+		font-size: 0.75rem;
+		white-space: nowrap;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.nav-icon:hover .nav-tooltip,
+	.nav-icon:focus-visible .nav-tooltip {
+		visibility: visible;
+	}
+</style>

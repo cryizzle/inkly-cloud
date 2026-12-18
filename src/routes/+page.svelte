@@ -110,11 +110,12 @@
 				</button>
 			</div>
 		</div>
-		<div class="grid two">
+		<div class="grid two" id="dashboard-writing-charts">
 			<LineChart
 				values={writingCounts}
 				label="Ending word count"
 				yAxisLabel="Words"
+				compact
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 			/>
@@ -122,6 +123,7 @@
 				values={writingDiffs}
 				label="Daily change"
 				yAxisLabel="Words changed"
+				compact
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 				color="#58724d"
