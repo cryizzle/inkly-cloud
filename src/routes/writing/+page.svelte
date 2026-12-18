@@ -173,7 +173,7 @@
 				<thead>
 					<tr>
 						<th><a href={`/writing?sort=${nextSort}&page=${currentPage}`}>Date {data.sort === 'desc' ? '↓' : '↑'}</a></th>
-						<th>Ending</th>
+						<th>Word count</th>
 						<th>Diff</th>
 						<th>Cumulative</th>
 						<th>Streak</th>
