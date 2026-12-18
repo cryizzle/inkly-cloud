@@ -1,12 +1,10 @@
 <script lang="ts">
 	let {
-		compact = false,
 		currentPage,
 		totalPages,
 		paramName = 'page',
 		preserve = {}
 	}: {
-		compact?: boolean;
 		currentPage: number;
 		totalPages: number;
 		paramName?: string;
@@ -28,8 +26,8 @@
 </script>
 
 {#if totalPages > 1}
-	<nav class="pagination" class:compact aria-label="Pagination">
-		{#if !compact}<div class="muted">Page {currentPage} of {totalPages}</div>{/if}
+	<nav class="pagination" aria-label="Pagination">
+		<div class="muted">Page {currentPage} of {totalPages}</div>
 		<div class="button-row">
 			{#if currentPage > 1}
 				<a class="button subtle" href={hrefFor(currentPage - 1)}>Previous</a>
@@ -43,7 +41,3 @@
 		</div>
 	</nav>
 {/if}
-
-<style>
-	.pagination.compact, .compact .button-row { justify-content: center; }
-</style>

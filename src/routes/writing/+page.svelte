@@ -143,8 +143,6 @@
 		<div class="grid two">
 			<LineChart
 				values={wordCounts}
-				color="#38698a"
-				fill="rgba(56, 105, 138, 0.17)"
 				label="Ending word count"
 				yAxisLabel="Words"
 				xStartLabel={xStartLabel}
@@ -227,6 +225,6 @@
 				</tbody>
 			</table>
 		</div>
-		<Pagination compact currentPage={currentPage} totalPages={totalPages} preserve={{ sort: data.sort }} />
+		<Pagination currentPage={currentPage} totalPages={totalPages} preserve={{ sort: data.sort }} />
 	</section>
 </section>
