@@ -41,10 +41,10 @@
 <div class="card" style="padding: 1rem;">
 	<div class="section-title" style="margin-bottom: 0.7rem;">
 		<div class="eyebrow">{label}</div>
-		<div class="muted" style="font-family: var(--font-ui); font-size: 0.85rem;">{yAxisLabel}</div>
+		
 	</div>
 	{#if values.length}
-		<svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={label}>
+		<svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={`${label}: ${yAxisLabel}, min ${min.toLocaleString()}, max ${max.toLocaleString()}`}>
 			<line
 				x1={padding}
 				y1={padding}
@@ -61,6 +61,10 @@
 				stroke="rgba(97, 70, 35, 0.15)"
 				stroke-width="1"
 			/>
+			<g fill="var(--ink-soft)" font-size="18" font-family="var(--font-ui)">
+				<text x={padding} y="19">{max.toLocaleString()}</text>
+				{#if min !== max}<text x={padding} y="214">{min.toLocaleString()}</text>{/if}
+			</g>
 			<polygon points={area} fill={fill}></polygon>
 			<polyline
 				points={points.join(' ')}
@@ -71,15 +75,9 @@
 				stroke-linejoin="round"
 			></polyline>
 		</svg>
-		<div
-			style="display: grid; grid-template-columns: auto 1fr auto; gap: 0.7rem; align-items: center; font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink-soft);"
-		>
+		<div style="display: flex; justify-content: space-between; font: .82rem var(--font-ui); color: var(--ink-soft);">
 			<span>{xStartLabel}</span>
-			<div style="display: flex; justify-content: center; gap: 0.8rem;">
-				<span>Min {min.toLocaleString()}</span>
-				<span>Max {max.toLocaleString()}</span>
-			</div>
-			<span>{xEndLabel}</span>
+			{#if xEndLabel !== xStartLabel}<span>{xEndLabel}</span>{/if}
 		</div>
 	{:else}
 		<div class="empty-state">No data yet.</div>
