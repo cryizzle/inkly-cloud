@@ -113,15 +113,13 @@
 		<div class="grid two">
 			<LineChart
 				values={writingCounts}
-				label="Ending word count"
-				yAxisLabel="Words"
+				label="Word count"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 			/>
 			<LineChart
 				values={writingDiffs}
-				label="Daily change"
-				yAxisLabel="Words changed"
+				label="Daily word change"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 				color="#58724d"
