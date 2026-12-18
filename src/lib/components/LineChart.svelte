@@ -10,7 +10,7 @@
 	}: {
 		values: number[];
 		label: string;
-		yAxisLabel: string;
+		yAxisLabel?: string;
 		xStartLabel?: string;
 		xEndLabel?: string;
 		color?: string;
@@ -41,7 +41,11 @@
 <div class="card" style="padding: 1rem;">
 	<div class="section-title" style="margin-bottom: 0.7rem;">
 		<div class="eyebrow">{label}</div>
-		<div class="muted" style="font-family: var(--font-ui); font-size: 0.85rem;">{yAxisLabel}</div>
+        <div class="muted" style="font-family: var(--font-ui); font-size: 0.85rem;">
+            {#if yAxisLabel}{yAxisLabel}{:else if values.length}
+                {min.toLocaleString()}{#if min !== max}–{max.toLocaleString()}{/if}
+            {/if}
+        </div>
 	</div>
 	{#if values.length}
 		<svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={label}>
@@ -71,6 +75,7 @@
 				stroke-linejoin="round"
 			></polyline>
 		</svg>
+        {#if xStartLabel || xEndLabel}
 		<div
 			style="display: grid; grid-template-columns: auto 1fr auto; gap: 0.7rem; align-items: center; font-family: var(--font-ui); font-size: 0.82rem; color: var(--ink-soft);"
 		>
@@ -81,6 +86,7 @@
 			</div>
 			<span>{xEndLabel}</span>
 		</div>
+        {/if}
 	{:else}
 		<div class="empty-state">No data yet.</div>
 	{/if}
