@@ -100,7 +100,12 @@
 
 	<section class="card" style="padding: 1.2rem;">
 		<div class="section-title">
-			<h2 class="display" style="margin: 0;">Writing graphs</h2>
+            <div>
+                <h2 class="display" style="margin: 0;">Writing graphs</h2>
+                {#if xStartLabel && xEndLabel}
+                    <small class="muted">{xStartLabel} – {xEndLabel}</small>
+                {/if}
+            </div>
 			<div class="button-row">
 				<button class={`button ${period === 'month' ? 'primary' : 'subtle'}`} type="button" onclick={() => (period = 'month')}>
 					Last month
@@ -114,16 +119,10 @@
 			<LineChart
 				values={writingCounts}
 				label="Ending word count"
-				yAxisLabel="Words"
-				xStartLabel={xStartLabel}
-				xEndLabel={xEndLabel}
 			/>
 			<LineChart
 				values={writingDiffs}
-				label="Daily change"
-				yAxisLabel="Words changed"
-				xStartLabel={xStartLabel}
-				xEndLabel={xEndLabel}
+                label="Daily word change"
 				color="#58724d"
 				fill="rgba(88, 114, 77, 0.14)"
 			/>
