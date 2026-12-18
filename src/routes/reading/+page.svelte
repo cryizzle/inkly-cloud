@@ -105,8 +105,8 @@
 
 	<div class="grid three">
 		<MetricCard label="Completed books" value={String(data.stats.completedBooks)} />
-		<MetricCard label="Verified comps" value={String(data.stats.entries.filter((entry) => entry.verifiedComp).length)} />
 		<MetricCard label="Tracked titles" value={String(data.stats.entries.length)} />
+		<MetricCard label="Verified comps" value={String(data.stats.entries.filter((entry) => entry.verifiedComp).length)} />
 	</div>
 
 	<ProgressCard
