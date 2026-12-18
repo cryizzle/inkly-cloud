@@ -50,21 +50,10 @@
 			}
 		});
 	});
-	let dashboard: HTMLElement;
-	function jump(index: number) {
-		const panel = dashboard.children[index];
-		dashboard.scrollBy({ left: panel.getBoundingClientRect().left - dashboard.getBoundingClientRect().left });
-	}
 </script>
 
-<nav class="jump" aria-label="Dashboard sections">
-	<button type="button" onclick={() => jump(0)}>Overview</button>
-	<button type="button" onclick={() => jump(1)}>Goals</button>
-	<button type="button" onclick={() => jump(2)}>Graphs</button>
-	<button type="button" onclick={() => jump(3)}>Rewards</button>
-</nav>
-<section bind:this={dashboard} class="dashboard" aria-label="Dashboard">
-	<div id="overview" class="grid four">
+<section class="stack">
+	<div class="grid four">
 		<MetricCard
 			label="Current Word Count"
 			value={data.summary.writing.currentEndingWordCount.toLocaleString()}
@@ -87,7 +76,7 @@
 		/>
 	</div>
 
-	<section id="goals" class="card" style="padding: 1.2rem;">
+	<section class="card" style="padding: 1.2rem;">
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Monthly achievements</h2>
 		</div>
@@ -109,7 +98,7 @@
 		</div>
 	</section>
 
-	<section id="graphs" class="card" style="padding: 1.2rem;">
+	<section class="card" style="padding: 1.2rem;">
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Writing graphs</h2>
 			<div class="button-row">
@@ -142,7 +131,7 @@
 		</div>
 	</section>
 
-	<section id="history" class="card" style="padding: 1.2rem;">
+	<section class="card" style="padding: 1.2rem;">
 		<div class="section-title">
 			<h2 class="display" style="margin: 0;">Recent reward completions</h2>
 		</div>
@@ -172,17 +161,3 @@
 		{/if}
 	</section>
 </section>
-
-<style>
-	.jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; font: 0.9rem var(--font-ui); }
-	.jump button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding-inline: 0; padding-block: 0.4rem; text-decoration: underline; text-underline-offset: 4px; }
-	.dashboard { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; align-items: start; }
-	.dashboard > * { flex: 0 0 95%; min-width: 0; scroll-snap-align: start; box-sizing: border-box; }
-	.dashboard > :last-child { flex-basis: 100%; }
-	.dashboard .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	@media (max-width: 600px) {
-		.dashboard > * { flex-basis: 100%; }
-		.dashboard .four { grid-template-columns: 1fr; }
-		.dashboard .section-title { flex-wrap: wrap; }
-	}
-</style>
