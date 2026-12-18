@@ -48,7 +48,7 @@
 	});
 
 	const wordCounts = $derived(filteredEntries.map((entry) => entry.endingWordCount));
-	const diffs = $derived(filteredEntries.map((entry) => entry.diffAbs));
+	const diffs = $derived(filteredEntries.map((entry) => entry.diff));
 	const xStartLabel = $derived(filteredEntries.at(0)?.date ?? '');
 	const xEndLabel = $derived(filteredEntries.at(-1)?.date ?? '');
 	const sortedEntries = $derived(
@@ -112,7 +112,7 @@
 			label="Current streak"
 			value={`${data.stats.currentStreak} ${data.stats.currentStreak === 1 ? 'day' : 'days'}`}
 		/>
-		<MetricCard label="Cumulative change" value={data.stats.cumulativeAbsWords.toLocaleString()} />
+		<MetricCard label="Total editing volume" value={data.stats.cumulativeAbsWords.toLocaleString()} />
 	</div>
 
 	<section class="card" style="padding: 1.2rem;">
@@ -150,6 +150,7 @@
 			/>
 		<LineChart
 			values={diffs}
+			signedDates={filteredEntries.map((entry) => entry.date)}
 			label="Daily change"
 			yAxisLabel="Words changed"
 			xStartLabel={xStartLabel}

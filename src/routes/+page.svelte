@@ -38,7 +38,7 @@
 	});
 
 	const writingCounts = $derived(filteredWritingEntries.map((entry) => entry.endingWordCount));
-	const writingDiffs = $derived(filteredWritingEntries.map((entry) => entry.diffAbs));
+	const writingDiffs = $derived(filteredWritingEntries.map((entry) => entry.diff));
 	const xStartLabel = $derived(filteredWritingEntries.at(0)?.date ?? '');
 	const xEndLabel = $derived(filteredWritingEntries.at(-1)?.date ?? '');
 
@@ -120,6 +120,7 @@
 			<LineChart
 				values={writingDiffs}
 				label="Daily word change"
+				signedDates={filteredWritingEntries.map((entry) => entry.date)}
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
 				color="#58724d"
