@@ -227,6 +227,6 @@
 				</tbody>
 			</table>
 		</div>
-		<Pagination currentPage={currentPage} totalPages={totalPages} preserve={{ sort: data.sort }} />
+		<Pagination compact currentPage={currentPage} totalPages={totalPages} preserve={{ sort: data.sort }} />
 	</section>
 </section>
