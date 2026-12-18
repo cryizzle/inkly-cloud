@@ -143,8 +143,8 @@
 		<div class="grid two">
 			<LineChart
 				values={wordCounts}
-				color="#38698a"
-				fill="rgba(56, 105, 138, 0.17)"
+				color="#896080"
+				fill="rgba(137, 96, 128, 0.17)"
 				label="Ending word count"
 				yAxisLabel="Words"
 				xStartLabel={xStartLabel}
@@ -157,8 +157,8 @@
 			yAxisLabel="Words changed"
 			xStartLabel={xStartLabel}
 			xEndLabel={xEndLabel}
-				color="#58724d"
-				fill="rgba(88, 114, 77, 0.14)"
+				color="#477C78"
+				fill="rgba(71, 124, 120, 0.14)"
 			/>
 		</div>
 	</section>

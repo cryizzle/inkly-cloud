@@ -57,7 +57,7 @@
 					{@const size = Math.abs(value) / magnitude * (height/2-padding)}
 					<g transform={'translate(' + (padding + index * step) + ',0)'}>
 						<title>{signedDates[index]}: {signed.format(value)} words</title>
-						<rect x={step*0.1} width={step*0.8} y={height/2-(value > 0 ? size : 0)} height={size} fill={value < 0 ? '#ad5135' : color} />
+						<rect x={step*0.1} width={step*0.8} y={height/2-(value > 0 ? size : 0)} height={size} fill={value < 0 ? '#B65D2D' : color} />
 						<rect y={padding} width={step} height={height-2*padding} fill="transparent" />
 					</g>
 				{/each}
