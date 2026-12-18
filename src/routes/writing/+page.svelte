@@ -173,7 +173,6 @@
 				<thead>
 					<tr>
 						<th><a href={`/writing?sort=${nextSort}&page=${currentPage}`}>Date {data.sort === 'desc' ? '↓' : '↑'}</a></th>
-						<th>Starting</th>
 						<th>Ending</th>
 						<th>Diff</th>
 						<th>Cumulative</th>
@@ -185,7 +184,6 @@
 					{#each paginatedEntries as entry}
 						<tr>
 							<td>{entry.date}</td>
-							<td>{entry.startingWordCount?.toLocaleString() ?? '-'}</td>
 							<td>{entry.endingWordCount.toLocaleString()}</td>
 							<td>{entry.diff.toLocaleString()}</td>
 							<td>{entry.cumulativeAbs.toLocaleString()}</td>
@@ -198,7 +196,7 @@
 						</tr>
 						{#if editingId === entry.id}
 							<tr>
-								<td colspan="7" style="background: rgba(138, 90, 46, 0.05);">
+								<td colspan="6" style="background: rgba(138, 90, 46, 0.05);">
 									<form id={`writing-update-${entry.id}`} method="POST" action="?/update" class="stack" data-offline-mutation="writing.update">
 										<input type="hidden" name="id" value={entry.id} />
 										<div class="field-grid" style="align-items: end;">
