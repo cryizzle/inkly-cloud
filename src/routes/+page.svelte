@@ -113,6 +113,8 @@
 		<div class="grid two">
 			<LineChart
 				values={writingCounts}
+				color="#38698a"
+				fill="rgba(56, 105, 138, 0.17)"
 				label="Word count"
 				xStartLabel={xStartLabel}
 				xEndLabel={xEndLabel}
