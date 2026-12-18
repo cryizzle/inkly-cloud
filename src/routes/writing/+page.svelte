@@ -174,7 +174,6 @@
 						<th>Starting</th>
 						<th>Ending</th>
 						<th>Diff</th>
-						<th>Abs</th>
 						<th>Cumulative</th>
 						<th>Streak</th>
 						<th style="width: 4rem;">Edit</th>
@@ -187,7 +186,6 @@
 							<td>{entry.startingWordCount?.toLocaleString() ?? '-'}</td>
 							<td>{entry.endingWordCount.toLocaleString()}</td>
 							<td>{entry.diff.toLocaleString()}</td>
-							<td>{entry.diffAbs.toLocaleString()}</td>
 							<td>{entry.cumulativeAbs.toLocaleString()}</td>
 							<td>{entry.editingStreak}</td>
 							<td>
@@ -198,7 +196,7 @@
 						</tr>
 						{#if editingId === entry.id}
 							<tr>
-								<td colspan="8" style="background: rgba(138, 90, 46, 0.05);">
+								<td colspan="7" style="background: rgba(138, 90, 46, 0.05);">
 									<form id={`writing-update-${entry.id}`} method="POST" action="?/update" class="stack" data-offline-mutation="writing.update">
 										<input type="hidden" name="id" value={entry.id} />
 										<div class="field-grid" style="align-items: end;">
